@@ -1,0 +1,125 @@
+.pick-report-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    background: #fefefe;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+}
+
+.pick-report-container h2,
+.pick-report-container h3 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.pick-report-container label {
+    font-weight: 600;
+    margin-right: 10px;
+    color: #34495e;
+    user-select: none;
+}
+
+.pick-report-container input[type="date"] {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 1.5px solid #bbb;
+    border-radius: 5px;
+    outline-offset: 2px;
+    outline-color: transparent;
+    transition: outline-color 0.2s ease;
+    cursor: pointer;
+}
+
+.pick-report-container input[type="date"]:focus {
+    outline-color: #2979ff;
+    border-color: #2979ff;
+}
+
+.pick-report-container button {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background-color: #2979ff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgb(41 121 255 / 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.pick-report-container button:hover {
+    background-color: #155ab6;
+}
+
+.transaction-card {
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.05);
+    transition: box-shadow 0.2s ease;
+}
+
+.transaction-card:hover {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
+}
+
+.transaction-card p strong {
+    color: #0d47a1;
+}
+
+.transaction-card ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    color: #444;
+}
+
+.transaction-card ul li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.total-summary {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #1565c0;
+}
+
+.total-summary li {
+    background-color: #e3f2fd;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    .pick-report-container {
+        padding: 15px 15px 30px;
+    }
+
+    .pick-report-container button {
+        width: 100%;
+        padding: 14px;
+        font-size: 1.1rem;
+    }
+
+    .transaction-card {
+        padding: 12px 15px;
+    }
+
+    .pick-report-container input[type="date"] {
+        width: 100%;
+        margin-top: 8px;
+    }
+}

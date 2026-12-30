@@ -1,0 +1,113 @@
+.transaction-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+}
+
+.transaction-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.transaction-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.transaction-form label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.transaction-form input[type="text"],
+.transaction-form input[type="number"],
+.transaction-form textarea,
+.transaction-form select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease;
+}
+
+.transaction-form input:focus,
+.transaction-form textarea:focus,
+.transaction-form select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.transaction-form table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.transaction-form table th,
+.transaction-form table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.transaction-form table th {
+    background-color: #f1f1f1;
+    font-weight: 600;
+}
+
+.transaction-form button {
+    padding: 6px 14px;
+    margin: 0 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #2c3e50;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.transaction-form button:hover {
+    background-color: #34495e;
+}
+
+.transaction-form input[type="submit"] {
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.transaction-form input[type="submit"]:hover {
+    background-color: #219150;
+}
+
+@media (max-width: 600px) {
+
+    .transaction-form table th,
+    .transaction-form table td {
+        padding: 8px;
+    }
+
+    .transaction-form button {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}

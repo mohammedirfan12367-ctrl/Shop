@@ -1,0 +1,102 @@
+openapi: 3.1.0
+info:
+  title: Shop Management System API
+  version: 2.0.0
+servers:
+  - url: /api
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate an operator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loginId, password]
+              properties:
+                loginId: { type: string }
+                password: { type: string, format: password }
+      responses:
+        "200": { description: Authenticated; JWT is set as HTTP-only cookie }
+        "401": { description: Invalid credentials }
+  /maketransaction:
+    post:
+      summary: Atomically create a transaction and consume inventory
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, service, usedItems, paymentType, amount]
+              properties:
+                name: { type: string }
+                phone: { type: number }
+                service: { type: string }
+                usedItems:
+                  type: array
+                  items:
+                    type: object
+                    required: [item, qty]
+                    properties:
+                      item: { type: string }
+                      qty: { type: integer, minimum: 1 }
+                paymentType: { type: string, enum: [upi, cash, credit] }
+                amount: { type: number, minimum: 0 }
+      responses:
+        "201": { description: Transaction created }
+        "400": { description: Invalid payload }
+        "409": { description: Insufficient or concurrent inventory conflict }
+  /buystock:
+    post:
+      summary: Atomically record a stock purchase
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, maxLength: 128 }
+      responses:
+        "200": { description: Stock purchase recorded }
+        "409": { description: Catalog mismatch }
+  /gettransactions:
+    get:
+      summary: Paginated transactions
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: paymentType
+          in: query
+          schema: { type: string, enum: [upi, cash, credit] }
+        - name: from
+          in: query
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          schema: { type: string, format: date-time }
+      responses:
+        "200": { description: Paginated transactions }
+  /insights/reorder:
+    get:
+      summary: Explainable 30-day reorder recommendations
+      responses:
+        "200": { description: Ranked advisory reorder insights }
+  /health/live:
+    get:
+      responses:
+        "200": { description: Process is alive }
+  /health/ready:
+    get:
+      responses:
+        "200": { description: MongoDB is available }
+        "503": { description: Readiness dependency unavailable }

@@ -1,0 +1,1 @@
+export const staff = ["Shaik Arafath", "Shaik Yaseen", "Mohd Ibrahim", "Maroof Mirza", "Mohd Irfan", "House hold expense"]
